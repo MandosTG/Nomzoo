@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normas Oficiales Mexicanas ZOO - Rastros y Proceso Sanitario</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .section-hidden { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+        .section-visible { opacity: 1; transform: translateY(0); }
+        .progress-bar { width: 0%; transition: width 0.8s ease; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .comparison-card { min-height: 400px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Normas Oficiales Mexicanas ZOO</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">Guía Completa para la Producción Segura de Carne</p>
+            
+            <!-- Two norm cards -->
+            <div class="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto mt-8">
+                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-6">
+                    <h2 class="text-xl font-semibold mb-3 text-blue-200">NOM-008-ZOO-1994</h2>
+                    <h3 class="text-lg font-medium mb-3">¿Cómo construir el lugar?</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-4">
+                        Las reglas para construir y equipar los rastros. El manual de instalaciones que todos los 
+                        establecimientos de sacrificio deben seguir.
+                    </p>
+                    <a href="https://drive.google.com/file/d/1G25DKD1Ld1ZAlgS3vPcMwC7HRtK0xPyB/view?usp=drive_link" 
+                       target="_blank" 
+                       class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-all transform hover:scale-105">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Descargar NOM-008
+                    </a>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-6">
+                    <h2 class="text-xl font-semibold mb-3 text-green-200">NOM-009-ZOO-1994</h2>
+                    <h3 class="text-lg font-medium mb-3">¿Qué hacer adentro?</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-4">
+                        El proceso sanitario que debe seguir la carne para garantizar que es higiénica y 
+                        segura para el consumo.
+                    </p>
+                    <a href="https://drive.google.com/file/d/1A3nGq7MckHwomI6Sxsypudef49i3YZcF/view?usp=drive_link" 
+                       target="_blank" 
+                       class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-all transform hover:scale-105">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Descargar NOM-009
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="bg-white shadow-sm">
+        <div class="container mx-auto px-6">
+            <div class="h-1 bg-gray-200">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-purple-600 progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center flex-wrap gap-4 py-4">
+                <button onclick="scrollToSection('objetivo008')" class="nav-btn px-3 py-2 rounded-lg font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-all text-sm">
+                    🏗️ NOM-008 Instalaciones
+                </button>
+                <button onclick="scrollToSection('niveles')" class="nav-btn px-3 py-2 rounded-lg font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-all text-sm">
+                    📊 Niveles
+                </button>
+                <button onclick="scrollToSection('comparacion')" class="nav-btn px-3 py-2 rounded-lg font-medium text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-all text-sm">
+                    ⚖️ Comparación
+                </button>
+                <button onclick="scrollToSection('objetivo009')" class="nav-btn px-3 py-2 rounded-lg font-medium text-gray-600 hover:text-green-600 hover:bg-green-50 transition-all text-sm">
+                    🔍 NOM-009 Proceso
+                </button>
+                <button onclick="scrollToSection('etiquetado')" class="nav-btn px-3 py-2 rounded-lg font-medium text-gray-600 hover:text-green-600 hover:bg-green-50 transition-all text-sm">
+                    🏷️ Etiquetado
+                </button>
+                <button onclick="scrollToSection('vigilancia')" class="nav-btn px-3 py-2 rounded-lg font-medium text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition-all text-sm">
+                    👮‍♂️ Vigilancia
+                </button>
+                <button onclick="scrollToSection('cuestionario')" class="nav-btn px-3 py-2 rounded-lg font-medium text-gray-600 hover:text-orange-600 hover:bg-orange-50 transition-all text-sm">
+                    📝 Cuestionario
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <!-- NOM-008 Objetivo Section -->
+        <section id="objetivo008" class="mb-20 section-hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">¿Cuál es el Objetivo Principal? 🎯</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    El propósito de esta norma es muy simple: <strong>proteger la salud pública</strong>
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-8 shadow-lg card-hover">
+                    <div class="text-4xl mb-4">🐄</div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Manejo Adecuado</h3>
+                    <p class="text-gray-600">Un manejo adecuado de los animales durante todo el proceso</p>
+                </div>
+                <div class="bg-white rounded-xl p-8 shadow-lg card-hover">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Inspección Sanitaria</h3>
+                    <p class="text-gray-600">Una correcta inspección sanitaria en cada etapa</p>
+                </div>
+                <div class="bg-white rounded-xl p-8 shadow-lg card-hover">
+                    <div class="text-4xl mb-4">🥩</div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Higiene y Conservación</h3>
+                    <p class="text-gray-600">Mejores condiciones de higiene y conservación de la carne</p>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl p-8 text-center">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Resultado Final</h3>
+                <p class="text-lg text-gray-700">
+                    Se busca garantizar que la carne que llega a tu mesa sea <strong>segura y de buena calidad</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- Niveles Section -->
+        <section id="niveles" class="mb-20 section-hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Dos Niveles de Cumplimiento 📊</h2>
+                <p class="text-xl text-gray-600">Como dos niveles de certificación para establecimientos</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Rastro Registrado -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">Nivel 1: Rastro Registrado</h3>
+                        <p class="opacity-90">El Estándar Básico</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6">
+                            El requisito mínimo indispensable. Como la licencia de conducir básica para operar.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Zona de llegada:</strong> Rampas adecuadas para descargar animales
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Corrales:</strong> Espacios con agua, comida y corral para enfermos
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Baño y Secado:</strong> Áreas para lavar y escurrir animales
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Área de Sacrificio:</strong> Lugar cerrado con pisos lavables
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Refrigeración:</strong> Cámaras frías (0-4°C)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Planta TIF -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">Nivel 2: Planta TIF</h3>
+                        <p class="opacity-90">El Estándar Superior</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6">
+                            Tipo Inspección Federal. El nivel más alto con estándares internacionales.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Todo lo anterior +</strong> Documentación detallada
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Construcción Superior:</strong> Materiales impermeables y lisos
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Higiene Extrema:</strong> Antecámaras de sanitización
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Control Preciso:</strong> Temperaturas específicas por área
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <div>
+                                    <strong>Instalaciones Completas:</strong> Para empleados y control
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparación Detallada -->
+        <section id="comparacion" class="mb-20 section-hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Comparación Detallada ⚖️</h2>
+                <p class="text-xl text-gray-600">Diferencias clave entre ambos niveles</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-white rounded-lg p-1 shadow-md">
+                    <button onclick="showTab('construccion')" id="tab-construccion" class="tab-btn px-6 py-3 rounded-md font-medium bg-blue-500 text-white">
+                        🏗️ Construcción
+                    </button>
+                    <button onclick="showTab('higiene')" id="tab-higiene" class="tab-btn px-6 py-3 rounded-md font-medium text-gray-600 hover:text-blue-600">
+                        🧼 Higiene
+                    </button>
+                    <button onclick="showTab('temperatura')" id="tab-temperatura" class="tab-btn px-6 py-3 rounded-md font-medium text-gray-600 hover:text-blue-600">
+                        🌡️ Temperatura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="construccion-content" class="tab-content active">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="bg-blue-50 rounded-xl p-8 comparison-card">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-6">Rastro Registrado</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Pisos y paredes lavables básicos</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Drenaje funcional</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Iluminación adecuada</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Protección contra plagas</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 rounded-xl p-8 comparison-card">
+                        <h3 class="text-2xl font-bold text-purple-800 mb-6">Planta TIF</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Materiales impermeables con ángulos redondeados</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Drenaje con inclinación específica</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Niveles de luz medidos en candelas</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Sistemas de ventilación que renuevan el aire</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="higiene-content" class="tab-content">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="bg-blue-50 rounded-xl p-8 comparison-card">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-6">Rastro Registrado</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Baños para personal</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Oficina para veterinario</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Áreas de lavado básicas</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 rounded-xl p-8 comparison-card">
+                        <h3 class="text-2xl font-bold text-purple-800 mb-6">Planta TIF</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Vestidores y regaderas (1 por cada 15 operarios)</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Antecámaras de sanitización obligatorias</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Lava botas y lavamanos automáticos</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Comedores separados de producción</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="temperatura-content" class="tab-content">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="bg-blue-50 rounded-xl p-8 comparison-card">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-6">Rastro Registrado</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Refrigeración general: 0-4°C</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500">✓</span>
+                                <span>Control básico de temperatura</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 rounded-xl p-8 comparison-card">
+                        <h3 class="text-2xl font-bold text-purple-800 mb-6">Planta TIF</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Área de deshuese: máximo 10°C</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Área de procesamiento: máximo 15°C</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Congelación: a partir de -18°C</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-purple-500">★</span>
+                                <span>Control preciso por área específica</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOM-009 Objetivo Section -->
+        <section id="objetivo009" class="mb-20 section-hidden">
+            <div class="text-center mb-12">
+                <div class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                    NOM-009-ZOO-1994
+                </div>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">El Proceso Sanitario de la Carne 🔍</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    Esta norma es el <strong>reglamento maestro</strong> que dicta, paso a paso, los procedimientos que deben seguir 
+                    los establecimientos de sacrificio y procesamiento en México.
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-8 mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Objetivo Principal 🎯</h3>
+                <p class="text-lg text-gray-700 mb-6 text-center">
+                    Obtener productos cárnicos de <strong>óptima calidad higiénico-sanitaria</strong> para proteger la salud de todos.
+                </p>
+            </div>
+
+            <!-- Proceso Paso a Paso -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <!-- Paso 1: Ante-Mortem -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">Paso 1: Inspección ANTES del Sacrificio</h3>
+                        <p class="opacity-90">Ante-Mortem</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6">
+                            Antes de que cualquier animal sea sacrificado, debe pasar una rigurosa inspección en los corrales, 
+                            realizada por un médico veterinario oficial o aprobado.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">1</div>
+                                <div>
+                                    <strong>Observación:</strong> Se examina a los animales quietos y en movimiento para detectar anomalías como cojeras o lesiones
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">2</div>
+                                <div>
+                                    <strong>Separación:</strong> Los animales enfermos o sospechosos se separan inmediatamente en corrales especiales
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">3</div>
+                                <div>
+                                    <strong>Reposo Obligatorio:</strong> Los animales deben permanecer en corrales de descanso por tiempo determinado
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paso 2: Post-Mortem -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6">
+                        <h3 class="text-2xl font-bold mb-2">Paso 2: Inspección DESPUÉS del Sacrificio</h3>
+                        <p class="opacity-90">Post-Mortem</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6">
+                            Una vez sacrificado el animal, inicia la segunda fase crítica de la inspección.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold text-sm">1</div>
+                                <div>
+                                    <strong>Examen Macroscópico:</strong> Inspección visual, palpación y cortes en canal, cabeza, vísceras y ganglios
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold text-sm">2</div>
+                                <div>
+                                    <strong>Tiempo Límite:</strong> Evisceración en menos de 30 minutos. Si se tarda más, se toman muestras bacteriológicas
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold text-sm">3</div>
+                                <div>
+                                    <strong>Identificación Cruzada:</strong> Canal, cabeza y vísceras llevan el mismo número hasta terminar la inspección
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold text-sm">4</div>
+                                <div>
+                                    <strong>Riel de Retención:</strong> Las canales con lesiones van a inspección minuciosa especial
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tiempos de Descanso -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">⏰ Tiempos de Descanso Obligatorios</h3>
+                <p class="text-center text-gray-600 mb-8">Según la modificación de 1996 para mejorar el rendimiento del ganado</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-red-50 rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-3">🐄</div>
+                        <h4 class="font-bold text-red-800 mb-2">Bovinos</h4>
+                        <p class="text-red-600 font-semibold">Mínimo 3 horas</p>
+                        <p class="text-xs text-red-500 mt-2">Modificado: más de 24h disminuía el rendimiento</p>
+                    </div>
+                    <div class="bg-pink-50 rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-3">🐷</div>
+                        <h4 class="font-bold text-pink-800 mb-2">Porcinos</h4>
+                        <p class="text-pink-600 font-semibold">12-24 horas</p>
+                        <p class="text-xs text-pink-500 mt-2">Mínimo 12h, máximo 24h</p>
+                    </div>
+                    <div class="bg-yellow-50 rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-3">🐑</div>
+                        <h4 class="font-bold text-yellow-800 mb-2">Ovinos</h4>
+                        <p class="text-yellow-600 font-semibold">24-72 horas</p>
+                        <p class="text-xs text-yellow-500 mt-2">Mínimo 24h, máximo 72h</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-3">🐴</div>
+                        <h4 class="font-bold text-purple-800 mb-2">Equinos</h4>
+                        <p class="text-purple-600 font-semibold">6-12 horas</p>
+                        <p class="text-xs text-purple-500 mt-2">Mínimo 6h, máximo 12h</p>
+                    </div>
+                    <div class="bg-orange-50 rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-3">🐔</div>
+                        <h4 class="font-bold text-orange-800 mb-2">Aves</h4>
+                        <p class="text-orange-600 font-semibold">Tiempo de inspección</p>
+                        <p class="text-xs text-orange-500 mt-2">El tiempo de inspección es suficiente</p>
+                    </div>
+                    <div class="bg-blue-50 rounded-lg p-6 text-center">
+                        <div class="text-4xl mb-3">📍</div>
+                        <h4 class="font-bold text-blue-800 mb-2">Excepción</h4>
+                        <p class="text-blue-600 font-semibold">Menos de 50 km</p>
+                        <p class="text-xs text-blue-500 mt-2">Tiempo mínimo se reduce a la mitad</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- El Veredicto -->
+            <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-8 mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">🏷️ El Veredicto: El Sellado de la Carne</h3>
+                <p class="text-lg text-gray-700 mb-6 text-center">
+                    Al finalizar la inspección, se emite un veredicto que se marca directamente sobre la carne 
+                    con <strong>sellos metálicos y tintas no tóxicas</strong>.
+                </p>
+                
+                <!-- Ejercicio Práctico -->
+                <div class="bg-white rounded-lg p-6 border-2 border-dashed border-purple-300">
+                    <h4 class="text-xl font-bold text-purple-800 mb-4 text-center">📚 Ejercicio Práctico para Alumnos</h4>
+                    <p class="text-gray-700 mb-4 text-center">
+                        Los alumnos deben buscar en el documento oficial de la norma con qué color se debe marcar la carne según el veredicto.
+                    </p>
+                    <div class="text-center">
+                        <button onclick="showExerciseModal()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105">
+                            🔍 Buscar Colores de Marcado en la Norma
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reglas Adicionales -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">📋 Reglas Adicionales Clave</h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <div class="text-3xl mb-3 text-center">👥</div>
+                        <h4 class="font-bold text-blue-800 mb-3 text-center">Personal</h4>
+                        <ul class="text-blue-700 text-sm space-y-2">
+                            <li>• Certificado de salud vigente</li>
+                            <li>• Ropa limpia de colores claros</li>
+                            <li>• Cofia para cubrir el cabello</li>
+                            <li>• Calzado especial</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-6">
+                        <div class="text-3xl mb-3 text-center">🚛</div>
+                        <h4 class="font-bold text-green-800 mb-3 text-center">Transporte</h4>
+                        <ul class="text-green-700 text-sm space-y-2">
+                            <li>• Vehículos limpios y en buen estado</li>
+                            <li>• Equipo de frío adecuado si es refrigerada</li>
+                            <li>• Las canales no deben tocar piso ni paredes</li>
+                        </ul>
+                    </div>
+                    <div class="bg-orange-50 rounded-lg p-6">
+                        <div class="text-3xl mb-3 text-center">🔄</div>
+                        <h4 class="font-bold text-orange-800 mb-3 text-center">Reinspección</h4>
+                        <ul class="text-orange-700 text-sm space-y-2">
+                            <li>• Cualquier producto puede ser reinspeccionado</li>
+                            <li>• Incluso si ya está sellado y empacado</li>
+                            <li>• Las veces que sea necesario antes de salir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal para Ejercicio -->
+        <div id="exerciseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl max-w-2xl w-full p-8 relative">
+                <button onclick="closeExerciseModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                <h3 class="text-2xl font-bold text-purple-800 mb-6 text-center">🎯 Ejercicio de Investigación</h3>
+                
+                <div class="bg-purple-50 rounded-lg p-6 mb-6">
+                    <h4 class="font-bold text-purple-800 mb-3">Instrucciones:</h4>
+                    <p class="text-purple-700 mb-4">
+                        Busca en el documento oficial de la NOM-009-ZOO-1994 la información sobre los colores 
+                        que se utilizan para marcar la carne según el veredicto de la inspección.
+                    </p>
+                    <p class="text-purple-600 text-sm">
+                        <strong>Pista:</strong> Busca en la sección que habla sobre "dictamen" o "veredicto" 
+                        de la inspección post-mortem.
+                    </p>
+                </div>
+                
+                <div class="bg-yellow-50 rounded-lg p-6 mb-6">
+                    <h4 class="font-bold text-yellow-800 mb-3">¿Qué debes encontrar?</h4>
+                    <ul class="text-yellow-700 space-y-2">
+                        <li>• ¿Qué color se usa para carne APROBADA?</li>
+                        <li>• ¿Qué color se usa para carne RECHAZADA?</li>
+                        <li>• ¿Qué color se usa para carne CONDICIONAL?</li>
+                        <li>• ¿Hay algún color especial para casos específicos?</li>
+                    </ul>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-gray-600 text-sm mb-4">
+                        Una vez que encuentres la información, compártela con tu profesor y compañeros.
+                    </p>
+                    <button onclick="closeExerciseModal()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-6 rounded-lg">
+                        Entendido, voy a buscar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Etiquetado Section -->
+        <section id="etiquetado" class="mb-20 section-hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">El Sello de Garantía: Etiquetado 🏷️</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Una etiqueta correcta es la garantía visible de que el producto pasó por el proceso sanitario adecuado.
+                </p>
+            </div>
+
+            <!-- Etiqueta Visual -->
+            <div class="max-w-2xl mx-auto mb-12">
+                <div class="bg-white border-4 border-dashed border-gray-300 rounded-xl p-8 relative">
+                    <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                        ✓ APROBADO
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Ejemplo de Etiqueta Correcta</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <strong>Producto:</strong> Carne de Res Molida
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4 bg-green-50 p-3 rounded">
+                            <strong class="text-green-800">"Inspeccionado y Aprobado por SAGARPA México"</strong>
+                            <p class="text-sm text-green-600 mt-1">Esta es la leyenda clave obligatoria</p>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <strong>Número TIF:</strong> TIF-123 (solo si aplica)
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <strong>Ingredientes:</strong> Carne de bovino
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <strong>Productor:</strong> Carnes del Norte S.A. de C.V.<br>
+                            <span class="text-sm text-gray-600">Av. Ganaderos 123, CP 64000, Monterrey, NL</span>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <strong>Lote:</strong> L240315-A
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <strong>Condiciones:</strong> Manténgase en refrigeración
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información Obligatoria -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">✅ Información Obligatoria</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-green-500 text-xl">📝</span>
+                            <span><strong>Nombre del producto</strong></span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-green-500 text-xl">🏛️</span>
+                            <span><strong>Leyenda oficial:</strong> "Inspeccionado y Aprobado por SAGARPA México"</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-green-500 text-xl">🔢</span>
+                            <span><strong>Número TIF</strong> (solo si el establecimiento lo tiene)</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-green-500 text-xl">🥩</span>
+                            <span><strong>Ingredientes</strong> de origen animal</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-green-500 text-xl">🏢</span>
+                            <span><strong>Datos del productor:</strong> razón social, dirección y CP</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-green-500 text-xl">📦</span>
+                            <span><strong>Identificación del lote</strong> para rastreabilidad</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-green-500 text-xl">❄️</span>
+                            <span><strong>Condiciones de manejo</strong> (ej: refrigeración)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">🔄 ¿Por qué se Modificó?</h3>
+                    <div class="space-y-6">
+                        <div class="bg-red-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-red-800 mb-2">❌ Problema Anterior</h4>
+                            <p class="text-red-700 text-sm">
+                                La regla original era más estricta que otras normas de etiquetado. 
+                                Exigía porcentajes exactos de ingredientes.
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-800 mb-2">💡 La Solución</h4>
+                            <p class="text-blue-700 text-sm">
+                                Se eliminó la regla estricta y se reemplazó con requisitos 
+                                más claros y congruentes con otras leyes.
+                            </p>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-green-800 mb-2">✅ El Resultado</h4>
+                            <p class="text-green-700 text-sm">
+                                Norma más fácil de cumplir, sin riesgo para la salud. 
+                                180 días para adoptar las nuevas etiquetas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vigilancia Section -->
+        <section id="vigilancia" class="mb-20 section-hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">¿Quién Vigila y Qué Pasa si no Cumplen? 👮‍♂️</h2>
+                <p class="text-xl text-gray-600">Autoridades y consecuencias para ambas normas</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Vigilancia -->
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">🏛️ Autoridades Responsables</h3>
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 rounded-lg p-6">
+                            <h4 class="font-semibold text-blue-800 mb-3">SADER (Antes SAGARPA)</h4>
+                            <p class="text-blue-700 text-sm mb-3">
+                                Secretaría de Agricultura, Ganadería y Desarrollo Rural
+                            </p>
+                            <ul class="text-blue-600 text-sm space-y-1">
+                                <li>• Supervisa cumplimiento de normas</li>
+                                <li>• Realiza inspecciones regulares</li>
+                                <li>• Otorga certificaciones TIF</li>
+                            </ul>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-6">
+                            <h4 class="font-semibold text-purple-800 mb-3">SENASICA</h4>
+                            <p class="text-purple-700 text-sm mb-3">
+                                Servicio Nacional de Sanidad, Inocuidad y Calidad Agroalimentaria
+                            </p>
+                            <ul class="text-purple-600 text-sm space-y-1">
+                                <li>• Inspección sanitaria directa</li>
+                                <li>• Control de calidad</li>
+                                <li>• Verificación de etiquetado</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consecuencias -->
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">⚖️ Consecuencias por Incumplimiento</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 p-3 bg-red-50 rounded-lg">
+                            <span class="text-red-500 text-xl">💰</span>
+                            <div>
+                                <strong class="text-red-800">Multas Económicas</strong>
+                                <p class="text-red-600 text-sm">Sanciones proporcionales a la gravedad</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 bg-orange-50 rounded-lg">
+                            <span class="text-orange-500 text-xl">🚫</span>
+                            <div>
+                                <strong class="text-orange-800">Suspensión Temporal</strong>
+                                <p class="text-orange-600 text-sm">Cierre hasta corregir deficiencias</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 bg-red-50 rounded-lg">
+                            <span class="text-red-500 text-xl">❌</span>
+                            <div>
+                                <strong class="text-red-800">Cancelación Definitiva</strong>
+                                <p class="text-red-600 text-sm">Pérdida permanente del registro</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 bg-yellow-50 rounded-lg">
+                            <span class="text-yellow-500 text-xl">📋</span>
+                            <div>
+                                <strong class="text-yellow-800">Medidas Correctivas</strong>
+                                <p class="text-yellow-600 text-sm">Obligación de implementar mejoras</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 bg-purple-50 rounded-lg">
+                            <span class="text-purple-500 text-xl">🏷️</span>
+                            <div>
+                                <strong class="text-purple-800">Retiro de Productos</strong>
+                                <p class="text-purple-600 text-sm">Productos mal etiquetados del mercado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuestionario Section -->
+        <section id="cuestionario" class="mb-20 section-hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Cuestionario de Conocimientos 📝</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Pon a prueba tus conocimientos sobre las NOM-008 y NOM-009. ¡Responde todas las preguntas y obtén tu puntuación!
+                </p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div class="max-w-4xl mx-auto">
+                <!-- Quiz Progress -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Progreso del Cuestionario</h3>
+                        <span id="quiz-progress" class="text-sm text-gray-600">Pregunta 1 de 10</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div id="quiz-progress-bar" class="bg-gradient-to-r from-orange-500 to-red-500 h-3 rounded-full transition-all duration-500" style="width: 10%"></div>
+                    </div>
+                </div>
+
+                <!-- Quiz Question Card -->
+                <div id="quiz-card" class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                    <div class="mb-6">
+                        <div id="question-number" class="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium mb-4">
+                            Pregunta 1
+                        </div>
+                        <h3 id="question-text" class="text-xl font-bold text-gray-800 mb-6">
+                            ¿Cuál es la principal diferencia de enfoque entre la NOM-008 y la NOM-009?
+                        </h3>
+                    </div>
+
+                    <div id="answer-options" class="space-y-4 mb-8">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <button id="prev-btn" onclick="previousQuestion()" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            ← Anterior
+                        </button>
+                        <button id="next-btn" onclick="nextQuestion()" class="bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Siguiente →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Card (Hidden initially) -->
+                <div id="results-card" class="bg-white rounded-xl shadow-lg p-8 hidden">
+                    <div class="text-center mb-8">
+                        <div id="score-icon" class="text-6xl mb-4">🎯</div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">¡Cuestionario Completado!</h3>
+                        <div id="final-score" class="text-2xl font-bold text-orange-600 mb-4">Tu puntuación: 0/10</div>
+                        <div id="score-message" class="text-lg text-gray-600 mb-6">¡Excelente trabajo!</div>
+                    </div>
+
+                    <!-- Detailed Results -->
+                    <div id="detailed-results" class="space-y-4 mb-8">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="restartQuiz()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-lg transition-all transform hover:scale-105">
+                            🔄 Reintentar Cuestionario
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-6">Resumen Final</h3>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-8">
+                <div class="bg-gray-700 rounded-lg p-6">
+                    <h4 class="text-xl font-semibold mb-3 text-blue-300">NOM-008-ZOO-1994</h4>
+                    <p class="text-gray-300 text-sm">
+                        Establece <strong>cómo construir y equipar</strong> los rastros para garantizar instalaciones 
+                        adecuadas que permitan un manejo seguro de los animales y la carne.
+                    </p>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-6">
+                    <h4 class="text-xl font-semibold mb-3 text-green-300">NOM-009-ZOO-1994</h4>
+                    <p class="text-gray-300 text-sm">
+                        Define <strong>qué hacer dentro</strong> de las instalaciones: los procesos de inspección 
+                        sanitaria y etiquetado para asegurar carne segura.
+                    </p>
+                </div>
+            </div>
+            
+            <p class="text-lg mb-6 max-w-3xl mx-auto">
+                Juntas, estas normas crean un <strong>sistema integral</strong> que protege la salud pública 
+                desde la construcción del rastro hasta el producto final en el mercado.
+            </p>
+            
+            <div class="text-gray-400">
+                <p>Normas Oficiales Mexicanas del Sector Zoosanitario</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling and progress bar
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Update progress bar on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-hidden').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white');
+                btn.classList.add('text-gray-600');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-content').classList.add('active');
+            
+            // Add active class to selected tab button
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.add('bg-blue-500', 'text-white');
+            activeBtn.classList.remove('text-gray-600');
+        }
+
+        // Initialize animations when page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.section-hidden').forEach((section, index) => {
+                    setTimeout(() => {
+                        section.classList.add('section-visible');
+                    }, index * 200);
+                });
+            }, 500);
+        });
+
+        // Modal functions for exercise
+        function showExerciseModal() {
+            document.getElementById('exerciseModal').classList.remove('hidden');
+        }
+
+        function closeExerciseModal() {
+            document.getElementById('exerciseModal').classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('exerciseModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeExerciseModal();
+            }
+        });
+
+        // Quiz functionality
+        const quizData = [
+            {
+                question: "¿Cuál es la principal diferencia de enfoque entre la NOM-008 y la NOM-009?",
+                options: [
+                    "La NOM-008 se enfoca en el etiquetado de productos cárnicos y la NOM-009 en el transporte.",
+                    "La NOM-008 establece las especificaciones para la construcción y equipamiento de los establecimientos, mientras que la NOM-009 regula el proceso sanitario y la inspección de la carne.",
+                    "Ambas normas regulan exclusivamente las plantas TIF y no aplican para los Rastros Registrados."
+                ],
+                correct: 1,
+                explanation: "La NOM-008 se enfoca en la infraestructura (cómo construir), mientras que la NOM-009 se enfoca en los procesos (qué hacer dentro)."
+            },
+            {
+                question: "Según la NOM-008, en una Planta TIF, ¿cuál es la temperatura máxima permitida en el área de deshuese para controlar el crecimiento de microorganismos?",
+                options: [
+                    "15°C",
+                    "4°C",
+                    "10°C"
+                ],
+                correct: 2,
+                explanation: "El área de deshuese debe mantenerse a máximo 10°C para controlar el crecimiento microbiano."
+            },
+            {
+                question: "De acuerdo con la NOM-009 original, ¿qué color de tinta y leyenda se utiliza para marcar una canal que es apta para consumo, pero que requiere ser cocinada obligatoriamente?",
+                options: [
+                    "Tinta roja con la leyenda \"Inspeccionado y Aprobado, SARH, México\".",
+                    "Tinta azul con la leyenda \"Inspeccionado y Aprobado para Cocción SARH, México\".",
+                    "Tinta negra con la leyenda \"Inspeccionado y Rechazado, SARH, México\"."
+                ],
+                correct: 1,
+                explanation: "La tinta azul indica que la carne es apta pero requiere cocción obligatoria antes del consumo."
+            },
+            {
+                question: "Un inspector observa que un animal sospechoso de tener una enfermedad está en el mismo corral que los animales sanos. ¿Qué norma se está incumpliendo principalmente?",
+                options: [
+                    "La NOM-008, porque los corrales están mal diseñados.",
+                    "La NOM-009, porque la inspección ante-mortem requiere que los animales sospechosos sean separados a un corral exprofeso.",
+                    "Ambas normas, ya que es una falla tanto de infraestructura como de proceso."
+                ],
+                correct: 1,
+                explanation: "La NOM-009 establece claramente que en la inspección ante-mortem los animales sospechosos deben separarse inmediatamente."
+            },
+            {
+                question: "¿Por qué motivo se modificó en 1996 el tiempo de reposo para los bovinos en la NOM-009?",
+                options: [
+                    "Para darles más tiempo de descanso después de viajes largos.",
+                    "Porque la experiencia en plantas TIF demostró que después de 24 horas en corrales, el rendimiento del ganado bovino disminuía.",
+                    "Para cumplir con una nueva regulación internacional sobre bienestar animal."
+                ],
+                correct: 1,
+                explanation: "La experiencia práctica mostró que más de 24 horas de reposo reducía el rendimiento de la carne."
+            },
+            {
+                question: "¿Qué requerimiento de etiquetado, presente en la NOM-009 original, fue eliminado en la modificación del año 2007 para evitar una sobrerregulación?",
+                options: [
+                    "La obligación de incluir la leyenda \"Inspeccionado y Aprobado\".",
+                    "La obligación de detallar los \"Ingredientes en cantidades de inclusión ya sea en porcentajes o gramos\".",
+                    "La obligación de poner el número de lote y las condiciones de manejo."
+                ],
+                correct: 1,
+                explanation: "Se eliminó el requisito de especificar porcentajes exactos para evitar conflictos con otras normas de etiquetado."
+            },
+            {
+                question: "¿Cuál de las siguientes es una exigencia de equipamiento para una Planta TIF según la NOM-008, que no se detalla de la misma forma para un Rastro Registrado?",
+                options: [
+                    "Deben contar con un área para el lavado y desinfección de vehículos.",
+                    "Deben tener una oficina para el médico veterinario oficial o aprobado.",
+                    "Deben contar con antecámaras de sanitización cerradas en las entradas a las áreas de producción con lavabotas y vado sanitario."
+                ],
+                correct: 2,
+                explanation: "Las antecámaras de sanitización son un requisito específico y detallado para plantas TIF, no para rastros registrados."
+            },
+            {
+                question: "¿Cuál es el tiempo máximo que puede transcurrir entre el sacrificio de un animal y su evisceración para la inspección post-mortem, según la NOM-009?",
+                options: [
+                    "1 hora, si el área está refrigerada.",
+                    "30 minutos.",
+                    "45 minutos."
+                ],
+                correct: 1,
+                explanation: "La evisceración debe realizarse en menos de 30 minutos para mantener la calidad sanitaria."
+            },
+            {
+                question: "Si un vehículo que transporta canales no cuenta con la separación adecuada para evitar que la carne toque el piso, ¿qué norma se está violando directamente?",
+                options: [
+                    "La NOM-009, que especifica las reglas para la movilización y transporte de la carne.",
+                    "La NOM-008, que regula únicamente la construcción de las áreas de carga y descarga.",
+                    "Ambas normas por igual, ya que el transporte es parte de la infraestructura."
+                ],
+                correct: 0,
+                explanation: "La NOM-009 regula específicamente las condiciones de transporte y movilización de la carne."
+            },
+            {
+                question: "¿Cuál es la temperatura mínima que debe tener el agua en los esterilizadores de herramientas (cuchillos, sierras) en cualquier tipo de establecimiento (Rastro Registrado o TIF)?",
+                options: [
+                    "100°C",
+                    "60°C",
+                    "82.5°C"
+                ],
+                correct: 2,
+                explanation: "Los esterilizadores deben mantener el agua a mínimo 82.5°C para garantizar la eliminación de microorganismos."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let quizStarted = false;
+
+        function initializeQuiz() {
+            currentQuestion = 0;
+            userAnswers = [];
+            quizStarted = true;
+            document.getElementById('quiz-card').classList.remove('hidden');
+            document.getElementById('results-card').classList.add('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = quizData[currentQuestion];
+            
+            // Update progress
+            document.getElementById('quiz-progress').textContent = `Pregunta ${currentQuestion + 1} de ${quizData.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+            
+            // Update question
+            document.getElementById('question-number').textContent = `Pregunta ${currentQuestion + 1}`;
+            document.getElementById('question-text').textContent = question.question;
+            
+            // Update options
+            const optionsContainer = document.getElementById('answer-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option-item';
+                optionDiv.innerHTML = `
+                    <label class="flex items-start space-x-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-orange-300 hover:bg-orange-50 transition-all">
+                        <input type="radio" name="answer" value="${index}" class="mt-1 text-orange-600 focus:ring-orange-500">
+                        <span class="text-gray-700">${option}</span>
+                    </label>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Add event listeners to radio buttons
+            document.querySelectorAll('input[name="answer"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    userAnswers[currentQuestion] = parseInt(this.value);
+                    updateNavigationButtons();
+                    
+                    // Visual feedback
+                    document.querySelectorAll('.option-item label').forEach(label => {
+                        label.classList.remove('border-orange-500', 'bg-orange-100');
+                    });
+                    this.closest('label').classList.add('border-orange-500', 'bg-orange-100');
+                });
+            });
+            
+            // Restore previous answer if exists
+            if (userAnswers[currentQuestion] !== undefined) {
+                const radio = document.querySelector(`input[name="answer"][value="${userAnswers[currentQuestion]}"]`);
+                if (radio) {
+                    radio.checked = true;
+                    radio.closest('label').classList.add('border-orange-500', 'bg-orange-100');
+                }
+            }
+            
+            updateNavigationButtons();
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            // Previous button
+            prevBtn.disabled = currentQuestion === 0;
+            
+            // Next button
+            const hasAnswer = userAnswers[currentQuestion] !== undefined;
+            nextBtn.disabled = !hasAnswer;
+            
+            // Change next button text for last question
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.textContent = hasAnswer ? 'Ver Resultados 🎯' : 'Selecciona una respuesta';
+            } else {
+                nextBtn.textContent = 'Siguiente →';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-card').classList.add('hidden');
+            document.getElementById('results-card').classList.remove('hidden');
+            
+            // Calculate score
+            let correctAnswers = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizData[index].correct) {
+                    correctAnswers++;
+                }
+            });
+            
+            // Update score display
+            const percentage = Math.round((correctAnswers / quizData.length) * 100);
+            document.getElementById('final-score').textContent = `Tu puntuación: ${correctAnswers}/${quizData.length} (${percentage}%)`;
+            
+            // Update score message and icon
+            const scoreIcon = document.getElementById('score-icon');
+            const scoreMessage = document.getElementById('score-message');
+            
+            if (percentage >= 90) {
+                scoreIcon.textContent = '🏆';
+                scoreMessage.textContent = '¡Excelente! Dominas perfectamente las normas.';
+                scoreMessage.className = 'text-lg text-green-600 mb-6';
+            } else if (percentage >= 70) {
+                scoreIcon.textContent = '🎯';
+                scoreMessage.textContent = '¡Muy bien! Tienes un buen conocimiento de las normas.';
+                scoreMessage.className = 'text-lg text-blue-600 mb-6';
+            } else if (percentage >= 50) {
+                scoreIcon.textContent = '📚';
+                scoreMessage.textContent = 'Bien, pero puedes mejorar. Revisa el material nuevamente.';
+                scoreMessage.className = 'text-lg text-orange-600 mb-6';
+            } else {
+                scoreIcon.textContent = '📖';
+                scoreMessage.textContent = 'Necesitas estudiar más. ¡No te desanimes, inténtalo de nuevo!';
+                scoreMessage.className = 'text-lg text-red-600 mb-6';
+            }
+            
+            // Show detailed results
+            const detailedResults = document.getElementById('detailed-results');
+            detailedResults.innerHTML = '';
+            
+            userAnswers.forEach((answer, index) => {
+                const question = quizData[index];
+                const isCorrect = answer === question.correct;
+                
+                const resultDiv = document.createElement('div');
+                resultDiv.className = `p-4 rounded-lg border-l-4 ${isCorrect ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`;
+                resultDiv.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">${isCorrect ? '✅' : '❌'}</span>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-2">Pregunta ${index + 1}</h4>
+                            <p class="text-sm text-gray-600 mb-2">${question.question}</p>
+                            <p class="text-sm"><strong>Tu respuesta:</strong> ${question.options[answer]}</p>
+                            ${!isCorrect ? `<p class="text-sm text-green-700"><strong>Respuesta correcta:</strong> ${question.options[question.correct]}</p>` : ''}
+                            <p class="text-xs text-gray-500 mt-2 italic">${question.explanation}</p>
+                        </div>
+                    </div>
+                `;
+                detailedResults.appendChild(resultDiv);
+            });
+        }
+
+        function restartQuiz() {
+            initializeQuiz();
+        }
+
+        // Initialize quiz when page loads
+        window.addEventListener('load', () => {
+            // Auto-start quiz when section is visible
+            const quizSection = document.getElementById('cuestionario');
+            const quizObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !quizStarted) {
+                        setTimeout(() => {
+                            initializeQuiz();
+                        }, 1000);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            quizObserver.observe(quizSection);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9704231e04c549eb',t:'MTc1NTM4MDkyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
